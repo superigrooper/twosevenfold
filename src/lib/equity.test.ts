@@ -39,8 +39,12 @@ describe("parseRangeNotation", () => {
   });
 
   it("rejects frequencies above 100% and malformed frequency syntax", () => {
-    expect(() => parseWeightedRangeNotation("AKs@101%")).toThrow(/от 0 до 100%/);
-    expect(() => parseWeightedRangeNotation("AKs@high")).toThrow(/от 0 до 100%/);
+    expect(() => parseWeightedRangeNotation("AKs@101%")).toThrow(
+      /от 0 до 100%/,
+    );
+    expect(() => parseWeightedRangeNotation("AKs@high")).toThrow(
+      /от 0 до 100%/,
+    );
   });
 
   it("rejects malformed or reversed ranges", () => {
@@ -127,7 +131,9 @@ describe("calculateEquityVsRange", () => {
       "QQ@100%, 22@50%",
     );
 
-    expect(result.equity).toBeCloseTo(0.2, 8);
+    expect(result.equity).toBeCloseTo(0.8, 8);
+    expect(result.winRate).toBeCloseTo(0.8, 8);
+    expect(result.lossRate).toBeCloseTo(0.2, 8);
     expect(result.rangeCombosBeforeBlockers).toBe(12);
     expect(result.liveRangeCombos).toBe(9);
     expect(result.weightedCombosBeforeBlockers).toBe(9);

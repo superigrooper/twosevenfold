@@ -621,7 +621,9 @@ export default function EquityVsRangeCalculator() {
             </span>
             <span>
               Эквивалент полных комбинаций после блокеров:{" "}
-              <strong>{decimal.format(result.equity.liveWeightedCombos)}</strong>
+              <strong>
+                {decimal.format(result.equity.liveWeightedCombos)}
+              </strong>
             </span>
             <span>
               Удалено блокерами:{" "}
@@ -636,8 +638,8 @@ export default function EquityVsRangeCalculator() {
           <p className="field-note">
             Частота применяется к каждой конкретной комбинации руки. Например,
             AKs@50% означает, что каждая из четырёх одномастных комбинаций
-            участвует с половинным весом. Результат учитывает заданные частоты
-            и все возможные продолжения борда.
+            участвует с половинным весом. Результат учитывает заданные частоты и
+            все возможные продолжения борда.
           </p>
         </div>
       ) : null}
