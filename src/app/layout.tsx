@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" data-theme="dark">
+    <html lang="ru" data-theme="dark" data-scroll-behavior="smooth">
       <body>
         <SiteHeader />
         {children}
