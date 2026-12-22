@@ -129,14 +129,42 @@ test("страница Equity vs Range считает диапазон и сра
   await expect(calculator.getByText("Осталось после блокеров:")).toBeVisible();
 });
 
-test("урок Pot Odds ведёт к следующему блоку Equity vs Range", async ({
+test("калькулятор Equity vs Range позволяет выбирать карты из колоды", async ({
   page,
 }) => {
-  await page.goto("/training/pot-odds#next-lesson");
-  await page.getByRole("link", { name: "Перейти к Equity vs Range" }).click();
-  await expect(page).toHaveURL(/\/training\/equity-vs-range$/);
+  await page.goto("/training/equity-vs-range");
+  const calculator = page.locator(".equity-calculator");
+
   await expect(
-    page.getByRole("heading", { name: "Equity vs Range" }),
+    calculator.getByRole("button", { name: "Выбрать слот Hero 1: As" }),
+  ).toBeVisible();
+  await expect(
+    calculator.getByRole("button", { name: "Выбрать слот Борд 3: 2c" }),
+  ).toBeVisible();
+
+  await calculator.getByRole("button", { name: "Черви" }).click();
+  await expect(
+    calculator.getByRole("button", { name: "Выбрать карту Kh" }),
+  ).toBeDisabled();
+
+  await calculator.getByRole("button", { name: "Пики" }).click();
+  await calculator.getByRole("button", { name: "Выбрать карту Qs" }).click();
+  await expect(
+    calculator.getByRole("button", { name: "Выбрать слот Hero 1: Qs" }),
+  ).toBeVisible();
+
+  await calculator.getByRole("button", { name: "Выбрать карту As" }).click();
+  await expect(
+    calculator.getByRole("button", { name: "Выбрать слот Hero 2: As" }),
+  ).toBeVisible();
+
+  await calculator.getByRole("button", { name: "+ Добавить тёрн" }).click();
+  await expect(
+    calculator.getByRole("button", { name: "Выбрать слот Борд 4: пустой" }),
+  ).toBeVisible();
+  await calculator.getByRole("button", { name: "Выбрать карту Ts" }).click();
+  await expect(
+    calculator.getByRole("button", { name: "Выбрать слот Борд 4: Ts" }),
   ).toBeVisible();
 });
 
