@@ -42,10 +42,7 @@ export default function PotOddsCalculator() {
   }, [call, pot]);
 
   return (
-    <section
-      className="calculator-layout"
-      aria-label="Калькулятор Pot Odds"
-    >
+    <section className="calculator-layout" aria-label="Калькулятор Pot Odds">
       <div className="panel">
         <div className="panel-heading">
           <span className="eyebrow">ИНТЕРАКТИВНЫЙ РАСЧЁТ</span>
@@ -84,11 +81,13 @@ export default function PotOddsCalculator() {
         <div>
           <span className="result-label">Текущие Pot Odds</span>
           <div className="result-value">
-            {result?.ratio === null || !result ? "—" : formatRatio(result.ratio) + " : 1"}
+            {result?.ratio === null || !result
+              ? "—"
+              : `${formatRatio(result.ratio)} : 1`}
           </div>
           <p className="result-detail">
             {result
-              ? "После колла в банке будет " + money.format(result.potAfterCall) + "."
+              ? `После колла в банке будет ${money.format(result.potAfterCall)}.`
               : "Проверь ввод: итоговый банк должен быть больше нуля."}
           </p>
         </div>

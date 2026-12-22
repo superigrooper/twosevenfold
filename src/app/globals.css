@@ -179,6 +179,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .outs-tool .panel-heading { margin-bottom: 16px; }
 .outs-tool .panel-heading h3 { margin-top: 8px; }
 .outs-controls { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 14px; align-items: end; }
+.stage-fieldset { margin: 0; padding: 0; border: 0; }
+.stage-fieldset legend { margin-bottom: 7px; color: var(--muted); font-size: 11px; font-weight: 700; }
 .stage-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .stage-button { min-height: 58px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--muted); text-align: left; cursor: pointer; font-size: 12px; font-weight: 800; }
 .stage-button small { display: block; margin-top: 4px; color: var(--subtle); font-size: 10px; font-weight: 500; }
@@ -208,6 +210,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .lesson-references a:hover { color: var(--accent); }
 @media (max-width: 760px) {
   .outs-controls { grid-template-columns: minmax(0, 1fr); }
+  .stage-fieldset legend { margin-bottom: 7px; }
 }
 @media (max-width: 520px) {
   .lesson-grid, .outs-results, .quiz-options { grid-template-columns: minmax(0, 1fr); }

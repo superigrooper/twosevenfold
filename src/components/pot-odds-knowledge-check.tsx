@@ -97,7 +97,11 @@ export default function PotOddsKnowledgeCheck() {
             ? "Отлично. Базовые понятия усвоены."
             : "Разбери пояснения и повтори вопросы, чтобы закрепить материал."}
         </p>
-        <button className="button button-primary" type="button" onClick={restart}>
+        <button
+          className="button button-primary"
+          type="button"
+          onClick={restart}
+        >
           Повторить проверку
         </button>
       </div>

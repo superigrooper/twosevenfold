@@ -29,8 +29,8 @@ export default function OutsCalculator() {
         <h3>Оцени шанс попасть в аут</h3>
         <p>
           Укажи число чистых аутов и улицу. Калькулятор покажет точную
-          вероятность по числу неизвестных карт и приблизительную оценку
-          по правилу 2 и 4.
+          вероятность по числу неизвестных карт и приблизительную оценку по
+          правилу 2 и 4.
         </p>
       </div>
       <div className="outs-controls">
@@ -47,11 +47,13 @@ export default function OutsCalculator() {
             inputMode="numeric"
           />
         </label>
-        <div className="field">
-          <span>Где находишься в раздаче?</span>
-          <div className="stage-switch" role="group" aria-label="Улица">
+        <fieldset className="field stage-fieldset">
+          <legend>Где находишься в раздаче?</legend>
+          <div className="stage-switch">
             <button
-              className={street === "flop" ? "stage-button is-active" : "stage-button"}
+              className={
+                street === "flop" ? "stage-button is-active" : "stage-button"
+              }
               type="button"
               aria-pressed={street === "flop"}
               onClick={() => setStreet("flop")}
@@ -60,7 +62,9 @@ export default function OutsCalculator() {
               <small>2 карты впереди</small>
             </button>
             <button
-              className={street === "turn" ? "stage-button is-active" : "stage-button"}
+              className={
+                street === "turn" ? "stage-button is-active" : "stage-button"
+              }
               type="button"
               aria-pressed={street === "turn"}
               onClick={() => setStreet("turn")}
@@ -69,7 +73,7 @@ export default function OutsCalculator() {
               <small>1 карта впереди</small>
             </button>
           </div>
-        </div>
+        </fieldset>
       </div>
       {result ? (
         <div className="outs-results" aria-live="polite">

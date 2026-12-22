@@ -16,13 +16,17 @@ test("главная страница открывает три учебных �
   ).toBeVisible();
 });
 
-test("калькулятор Pot Odds показывает порог безубыточного колла", async ({ page }) => {
+test("калькулятор Pot Odds показывает порог безубыточного колла", async ({
+  page,
+}) => {
   await page.goto("/training/pot-odds");
   await expect(page.getByText("Порог безубыточного колла")).toBeVisible();
   await expect(page.getByText(/25\s*%/)).toBeVisible();
 });
 
-test("урок объясняет ауты и пересчитывает вероятность на тёрне", async ({ page }) => {
+test("урок объясняет ауты и пересчитывает вероятность на тёрне", async ({
+  page,
+}) => {
   await page.goto("/training/pot-odds");
   await expect(
     page.getByRole("heading", { name: "Что такое ауты" }),

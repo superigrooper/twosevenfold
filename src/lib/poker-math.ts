@@ -59,16 +59,11 @@ export function calculateOutsProbability(
   }
 
   const exactProbability =
-    cardsToCome === 2
-      ? 1 - ((47 - outs) / 47) * ((46 - outs) / 46)
-      : outs / 46;
+    cardsToCome === 2 ? 1 - ((47 - outs) / 47) * ((46 - outs) / 46) : outs / 46;
 
   return {
     exactProbability,
-    shortcutProbability: Math.min(
-      1,
-      outs * (cardsToCome === 2 ? 0.04 : 0.02),
-    ),
+    shortcutProbability: Math.min(1, outs * (cardsToCome === 2 ? 0.04 : 0.02)),
   };
 }
 
