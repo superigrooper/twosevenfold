@@ -231,9 +231,7 @@ export interface WeightedCardCombo {
   frequency: number;
 }
 
-export function parseWeightedRangeNotation(
-  value: string,
-): WeightedCardCombo[] {
+export function parseWeightedRangeNotation(value: string): WeightedCardCombo[] {
   const tokens = value
     .split(",")
     .map((token) => token.trim())

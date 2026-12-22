@@ -39,8 +39,12 @@ describe("parseRangeNotation", () => {
   });
 
   it("rejects frequencies above 100% and malformed frequency syntax", () => {
-    expect(() => parseWeightedRangeNotation("AKs@101%")).toThrow(/от 0 до 100%/);
-    expect(() => parseWeightedRangeNotation("AKs@high")).toThrow(/от 0 до 100%/);
+    expect(() => parseWeightedRangeNotation("AKs@101%")).toThrow(
+      /от 0 до 100%/,
+    );
+    expect(() => parseWeightedRangeNotation("AKs@high")).toThrow(
+      /от 0 до 100%/,
+    );
   });
 
   it("rejects malformed or reversed ranges", () => {
