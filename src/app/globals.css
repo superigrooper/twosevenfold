@@ -226,8 +226,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .practice-levels {
   display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+.practice-levels legend {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--subtle);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
 }
 .practice-level-button {
   display: flex;

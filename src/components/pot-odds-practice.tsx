@@ -74,16 +74,9 @@ export default function PotOddsPractice() {
   };
 
   return (
-    <div
-      className="practice-exercise"
-      role="group"
-      aria-label="Тренировка на практических раздачах"
-    >
-      <div
-        className="practice-levels"
-        role="group"
-        aria-label="Уровни сложности"
-      >
+    <div className="practice-exercise">
+      <fieldset className="practice-levels">
+        <legend>УРОВНИ СЛОЖНОСТИ</legend>
         {potOddsPracticeLevels.map((item, index) => {
           const isActive = index === activeLevelIndex;
           const isCompleted = index < unlockedThrough;
@@ -119,7 +112,7 @@ export default function PotOddsPractice() {
             </button>
           );
         })}
-      </div>
+      </fieldset>
 
       <div className="practice-workspace">
         <div className="practice-header">
