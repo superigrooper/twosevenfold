@@ -963,3 +963,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     font-size: 17px;
   }
 }
+
+.equity-suit-tabs {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.equity-suit-legend {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--subtle);
+  font-size: 9px;
+  font-weight: 800;
+}

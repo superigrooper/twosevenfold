@@ -436,7 +436,8 @@ export default function EquityVsRangeCalculator() {
             </span>
           </div>
 
-          <div className="equity-suit-tabs" role="group" aria-label="Выбор масти">
+          <fieldset className="equity-suit-tabs">
+            <legend className="equity-suit-legend">Выбор масти</legend>
             {SUITS.map((suit) => (
               <button
                 key={suit.code}
@@ -463,7 +464,7 @@ export default function EquityVsRangeCalculator() {
                 <span>{suit.label}</span>
               </button>
             ))}
-          </div>
+
 
           <div className="equity-deck-cards">
             {RANKS.map((rank) => {

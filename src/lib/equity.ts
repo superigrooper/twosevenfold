@@ -51,15 +51,15 @@ export function parseCards(
     (minCount === maxCount && tokens.length !== minCount)
   ) {
     const expected =
-      minCount === maxCount ? String(minCount) : minCount + "–" + maxCount;
-    throw new Error(label + ": укажи " + expected + " карты, например As Kh.");
+      minCount === maxCount ? String(minCount) : `${minCount}–${maxCount}`;
+    throw new Error(`${label}: укажи ${expected} карты, например As Kh.`);
   }
 
   const cards = tokens.map((token) => {
     const normalized = token.toLowerCase();
     const card =
       normalized.length === 2
-        ? normalized[0].toUpperCase() + normalized[1]
+        ? `${normalized[0].toUpperCase()}${normalized[1]}`
         : "";
     if (
       card.length !== 2 ||
@@ -67,17 +67,14 @@ export function parseCards(
       !SUITS.includes(card[1])
     ) {
       throw new Error(
-        label +
-          ': карта "' +
-          token +
-          '" записана неверно. Используй формат As, Kd, 7h или 2c.',
+        `${label}: карта "${token}" записана неверно. Используй формат As, Kd, 7h или 2c.`,
       );
     }
     return card;
   });
 
   if (new Set(cards).size !== cards.length) {
-    throw new Error(label + ": одна и та же карта указана несколько раз.");
+    throw new Error(`${label}: одна и та же карта указана несколько раз.`);
   }
 
   return cards;
@@ -137,7 +134,7 @@ function expandRangeToken(token: string): CardCombo[] {
     const end = rankIndex(match[2]);
     if (start < end) {
       throw new Error(
-        'Диапазон "' + token + '" должен идти от старшей пары к младшей.',
+        `Диапазон "${token}" должен идти от старшей пары к младшей.`,
       );
     }
     return RANKS.slice(end, start + 1)
@@ -163,16 +160,14 @@ function expandRangeToken(token: string): CardCombo[] {
     const endSuit = match[6];
     if (highRank !== endHigh || startSuit !== endSuit) {
       throw new Error(
-        'В диапазоне "' +
-          token +
-          '" должны совпадать старшая карта и обозначение масти.',
+        `В диапазоне "${token}" должны совпадать старшая карта и обозначение масти.`,
       );
     }
     const start = rankIndex(startLow);
     const end = rankIndex(endLow);
     const high = rankIndex(highRank);
     if (start <= end || start >= high) {
-      throw new Error('Диапазон "' + token + '" записан в неверном порядке.');
+      throw new Error(`Диапазон "${token}" записан в неверном порядке.`);
     }
     const mode: SuitMode =
       startSuit === "s" ? "suited" : startSuit === "o" ? "offsuit" : "any";
@@ -221,9 +216,7 @@ function expandRangeToken(token: string): CardCombo[] {
   }
 
   throw new Error(
-    'Не удалось разобрать "' +
-      token +
-      '". Используй пары (QQ+), suited (AKs), offsuit (AKo) или полный тип (AK).',
+    `Не удалось разобрать "${token}". Используй пары (QQ+), suited (AKs), offsuit (AKo) или полный тип (AK).`,
   );
 }
 
@@ -385,11 +378,7 @@ export function calculateEquityVsRange(
   }
   if (liveCombos.length > MAX_LIVE_COMBOS) {
     throw new Error(
-      "В диапазоне осталось " +
-        liveCombos.length +
-        " комбинаций. Для точного расчёта сузь его до " +
-        MAX_LIVE_COMBOS +
-        " комбинаций или меньше.",
+      `В диапазоне осталось ${liveCombos.length} комбинаций. Для точного расчёта сузь его до ${MAX_LIVE_COMBOS} комбинаций или меньше.`,
     );
   }
 
