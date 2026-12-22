@@ -46,7 +46,9 @@ test("урок объясняет ауты и пересчитывает вер�
 test("проверка знаний показывает объяснение после ответа", async ({ page }) => {
   await page.goto("/training/pot-odds");
   const knowledgeCheck = page.locator("#knowledge-check");
-  await knowledgeCheck.getByRole("button", { name: "20%", exact: true }).click();
+  await knowledgeCheck
+    .getByRole("button", { name: "20%", exact: true })
+    .click();
   await knowledgeCheck.getByRole("button", { name: "Проверить ответ" }).click();
   await expect(knowledgeCheck.getByText("Верно")).toBeVisible();
   await expect(
