@@ -7,6 +7,7 @@ type Street = "flop" | "turn";
 
 const percent = new Intl.NumberFormat("ru-RU", {
   style: "percent",
+  minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
 
