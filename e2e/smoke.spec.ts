@@ -109,3 +109,47 @@ test("практические раздачи не создают горизон
     dimensions.viewportWidth,
   );
 });
+
+
+test("страница Equity vs Range считает диапазон и сравнивает его с Pot Odds", async ({
+  page,
+}) => {
+  await page.goto("/training/equity-vs-range");
+  await expect(
+    page.getByRole("heading", { name: "Equity vs Range" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Рассчитать equity" }).click();
+  await expect(page.getByText("Твоё equity", { exact: true })).toBeVisible();
+  await expect(page.getByText("Порог Pot Odds", { exact: true })).toBeVisible();
+  await expect(page.getByText("Осталось после блокеров:")).toBeVisible();
+});
+
+test("урок Pot Odds ведёт к следующему блоку Equity vs Range", async ({
+  page,
+}) => {
+  await page.goto("/training/pot-odds#next-lesson");
+  await page
+    .getByRole("link", { name: "Перейти к Equity vs Range" })
+    .click();
+  await expect(page).toHaveURL(/\/training\/equity-vs-range$/);
+  await expect(
+    page.getByRole("heading", { name: "Equity vs Range" }),
+  ).toBeVisible();
+});
+
+test("калькулятор Equity vs Range остаётся в пределах мобильного экрана", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/training/equity-vs-range");
+  await page.getByRole("button", { name: "Рассчитать equity" }).click();
+
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(
+    dimensions.viewportWidth,
+  );
+});

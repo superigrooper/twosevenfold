@@ -478,3 +478,162 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Equity vs Range lesson */
+.equity-calculator {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-raised);
+}
+.equity-calculator .panel-heading h2 {
+  margin-top: 8px;
+  font-size: 19px;
+}
+.equity-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.equity-range-field {
+  grid-column: 1 / -1;
+}
+.equity-fields .field small {
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.equity-pot-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.equity-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.equity-form-footer .field-note {
+  max-width: 360px;
+  margin: 0;
+}
+.equity-error {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid #b96b6b;
+  border-radius: 8px;
+  background: color-mix(in srgb, #b96b6b 10%, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.equity-output {
+  margin-top: 18px;
+}
+.equity-primary-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.equity-result-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.equity-result-card strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: clamp(24px, 3.8vw, 34px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.05em;
+}
+.equity-result-card small {
+  display: block;
+  margin-top: 5px;
+  color: var(--subtle);
+  font-size: 9px;
+  line-height: 1.45;
+}
+.equity-comparison {
+  margin-top: 10px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-soft);
+}
+.equity-comparison strong {
+  color: var(--accent);
+  font-size: 12px;
+}
+.equity-comparison p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.equity-outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.equity-outcomes > div {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.equity-outcomes strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--text);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.equity-combo-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.equity-combo-stats strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.equity-output > .field-note {
+  margin-top: 14px;
+}
+.next-lesson .button {
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .equity-calculator {
+    padding: 15px;
+  }
+  .equity-fields,
+  .equity-pot-fields,
+  .equity-primary-results,
+  .equity-outcomes,
+  .equity-combo-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .equity-range-field {
+    grid-column: auto;
+  }
+  .equity-result-card strong {
+    font-size: 27px;
+  }
+}

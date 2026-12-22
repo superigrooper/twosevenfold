@@ -447,6 +447,18 @@ export default function PotOddsPage() {
         <PotOddsKnowledgeCheck />
       </section>
 
+      <section className="lesson-panel lesson-section next-lesson" id="next-lesson">
+        <span className="eyebrow">СЛЕДУЮЩИЙ УЧЕБНЫЙ БЛОК</span>
+        <h2>От аутов к equity против диапазона</h2>
+        <p>
+          Научись учитывать все возможные руки соперника, считать комбинации
+          после блокеров и сравнивать свою долю банка с ценой колла.
+        </p>
+        <Link className="button button-primary" href="/training/equity-vs-range">
+          Перейти к Equity vs Range
+        </Link>
+      </section>
+
       <section
         className="lesson-references"
         aria-label="Источники для дальнейшего чтения"
