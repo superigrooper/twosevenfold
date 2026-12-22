@@ -45,10 +45,13 @@ test("урок объясняет ауты и пересчитывает вер�
 
 test("проверка знаний показывает объяснение после ответа", async ({ page }) => {
   await page.goto("/training/pot-odds");
-  await page.getByRole("button", { name: "20%", exact: true }).click();
-  await page.getByRole("button", { name: "Проверить ответ" }).click();
-  await expect(page.getByText("Верно")).toBeVisible();
-  await expect(page.getByText(/После колла банк составит 150/)).toBeVisible();
+  const knowledgeCheck = page.locator("#knowledge-check");
+  await knowledgeCheck.getByRole("button", { name: "20%", exact: true }).click();
+  await knowledgeCheck.getByRole("button", { name: "Проверить ответ" }).click();
+  await expect(knowledgeCheck.getByText("Верно")).toBeVisible();
+  await expect(
+    knowledgeCheck.getByText(/После колла банк составит 150/),
+  ).toBeVisible();
 });
 
 test("практика открывает следующий уровень после успешного прохождения", async ({
