@@ -118,10 +118,17 @@ test("страница Equity vs Range считает диапазон и сра
     page.getByRole("heading", { name: "Equity vs Range" }),
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Рассчитать equity" }).click();
-  await expect(page.getByText("Твоё equity", { exact: true })).toBeVisible();
-  await expect(page.getByText("Порог Pot Odds", { exact: true })).toBeVisible();
-  await expect(page.getByText("Осталось после блокеров:")).toBeVisible();
+  const calculator = page.locator(".equity-calculator");
+  await calculator.getByRole("button", { name: "Рассчитать equity" }).click();
+  await expect(
+    calculator.getByText("Твоё equity", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    calculator.getByText("Порог Pot Odds", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    calculator.getByText("Осталось после блокеров:"),
+  ).toBeVisible();
 });
 
 test("урок Pot Odds ведёт к следующему блоку Equity vs Range", async ({
