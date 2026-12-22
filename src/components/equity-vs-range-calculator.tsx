@@ -14,6 +14,10 @@ const percent = new Intl.NumberFormat("ru-RU", {
   maximumFractionDigits: 1,
 });
 const integer = new Intl.NumberFormat("ru-RU");
+const decimal = new Intl.NumberFormat("ru-RU", {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
 
 const RANKS = [
   "A",
@@ -502,7 +506,10 @@ export default function EquityVsRangeCalculator() {
               placeholder="QQ-JJ, 77, 22, KQ"
               aria-label="Диапазон соперника"
             />
-            <small>Комбинации через запятую: QQ+, AKs, AJo+, KQ.</small>
+            <small>
+              Комбинации через запятую: QQ+, AKs, AJo+. Частоту задавай через @:
+              AKs@100%, AKo@25%. Без @ используется 100%.
+            </small>
           </label>
         </div>
 
@@ -612,16 +619,32 @@ export default function EquityVsRangeCalculator() {
               <strong>{integer.format(result.equity.removedCombos)}</strong>
             </span>
             <span>
+              Вес до блокеров:{" "}
+              <strong>
+                {decimal.format(result.equity.rangeWeightBeforeBlockers)}
+              </strong>
+            </span>
+            <span>
+              Вес после блокеров:{" "}
+              <strong>{decimal.format(result.equity.liveRangeWeight)}</strong>
+            </span>
+            <span>
+              Частичных комбинаций:{" "}
+              <strong>
+                {integer.format(result.equity.partiallyWeightedCombos)}
+              </strong>
+            </span>
+            <span>
               Перебрано исходов:{" "}
               <strong>{integer.format(result.equity.totalOutcomes)}</strong>
             </span>
           </div>
 
           <p className="field-note">
-            Каждый оставшийся конкретный набор двух карт считается
-            равновероятным. Проценты частоты отдельных рук пока не задаются.
-            Результат точный для введённого диапазона и всех возможных
-            продолжений борда.
+            Частота задаёт, как часто конкретная рука входит в диапазон:
+            100% — всегда, 50% — в половине случаев. Вес каждой комбинации
+            учитывается при усреднении equity. Без указанной частоты используется
+            100%; все возможные продолжения борда по-прежнему перебираются точно.
           </p>
         </div>
       ) : null}

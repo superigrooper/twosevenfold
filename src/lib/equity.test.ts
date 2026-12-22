@@ -3,6 +3,7 @@ import {
   calculateEquityVsRange,
   parseCards,
   parseRangeNotation,
+  parseWeightedRangeNotation,
 } from "./equity";
 
 describe("parseRangeNotation", () => {
@@ -22,6 +23,29 @@ describe("parseRangeNotation", () => {
 
   it("removes duplicate combinations when ranges overlap", () => {
     expect(parseRangeNotation("AK, AKs")).toHaveLength(16);
+  });
+
+
+  it("applies explicit frequencies and defaults omitted frequencies to 100%", () => {
+    const range = parseWeightedRangeNotation("AKs@50%, AKo@25%, QQ+");
+    expect(range).toHaveLength(34);
+    expect(range.filter((entry) => entry.weight === 0.5)).toHaveLength(4);
+    expect(range.filter((entry) => entry.weight === 0.25)).toHaveLength(12);
+    expect(range.filter((entry) => entry.weight === 1)).toHaveLength(18);
+    expect(range.reduce((total, entry) => total + entry.weight, 0)).toBe(23);
+  });
+
+  it("deduplicates overlapping hands only when their frequencies match", () => {
+    expect(parseWeightedRangeNotation("AK@50%, AKs@50%")).toHaveLength(16);
+    expect(() => parseWeightedRangeNotation("AK, AKs@50%")).toThrow(
+      /разными частотами/,
+    );
+  });
+
+  it("rejects malformed or out-of-range frequencies", () => {
+    expect(() => parseWeightedRangeNotation("AKs@0%")).toThrow(/больше 0%/);
+    expect(() => parseWeightedRangeNotation("AKs@120%")).toThrow(/не превышать 100%/);
+    expect(() => parseWeightedRangeNotation("AKs@50")).toThrow(/формат/);
   });
 
   it("rejects malformed or reversed ranges", () => {
@@ -87,6 +111,24 @@ describe("calculateEquityVsRange", () => {
     );
     expect(result.runoutsPerCombo).toBe(44);
     expect(result.totalOutcomes).toBe(264);
+  });
+
+
+  it("weights each hand class by its specified frequency", () => {
+    const result = calculateEquityVsRange(
+      ["As", "Ah"],
+      ["Kc", "7d", "2s", "9h", "4c"],
+      "KK, QQ@25%",
+    );
+
+    expect(result.liveRangeCombos).toBe(9);
+    expect(result.liveRangeWeight).toBe(4.5);
+    expect(result.weightedOutcomes).toBe(4.5);
+    expect(result.totalOutcomes).toBe(9);
+    expect(result.equity).toBeCloseTo(1 / 3, 10);
+    expect(result.winRate).toBeCloseTo(1 / 3, 10);
+    expect(result.lossRate).toBeCloseTo(2 / 3, 10);
+    expect(result.partiallyWeightedCombos).toBe(6);
   });
 
   it("rejects board and hero card collisions", () => {

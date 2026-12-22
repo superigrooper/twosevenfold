@@ -183,3 +183,20 @@ test("калькулятор Equity vs Range остаётся в предела�
     dimensions.viewportWidth,
   );
 });
+
+
+test("калькулятор учитывает частоты комбинаций в диапазоне", async ({
+  page,
+}) => {
+  await page.goto("/training/equity-vs-range");
+  const calculator = page.locator(".equity-calculator");
+
+  await calculator.getByLabel("Диапазон соперника").fill("KK, QQ@25%");
+  await calculator.getByRole("button", { name: "Рассчитать equity" }).click();
+
+  await expect(calculator.getByText("Вес после блокеров:")).toBeVisible();
+  await expect(calculator.getByText("Частичных комбинаций:")).toBeVisible();
+  await expect(
+    calculator.getByText(/Частота задаёт, как часто конкретная рука/),
+  ).toBeVisible();
+});

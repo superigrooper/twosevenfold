@@ -17,9 +17,14 @@ export interface EquityVsRangeResult {
   ties: number;
   losses: number;
   totalOutcomes: number;
+  weightedOutcomes: number;
   rangeCombosBeforeBlockers: number;
   liveRangeCombos: number;
   removedCombos: number;
+  rangeWeightBeforeBlockers: number;
+  liveRangeWeight: number;
+  removedRangeWeight: number;
+  partiallyWeightedCombos: number;
   runoutsPerCombo: number;
 }
 
@@ -224,7 +229,15 @@ function comboKey(combo: CardCombo): string {
   return [...combo].sort().join("");
 }
 
-export function parseRangeNotation(value: string): CardCombo[] {
+
+export interface WeightedCardCombo {
+  combo: CardCombo;
+  weight: number;
+}
+
+export function parseWeightedRangeNotation(
+  value: string,
+): WeightedCardCombo[] {
   const tokens = value
     .split(",")
     .map((token) => token.trim())
@@ -233,14 +246,45 @@ export function parseRangeNotation(value: string): CardCombo[] {
     throw new Error("Укажи диапазон соперника, например QQ+, AJs+, KQo.");
   }
 
-  const uniqueCombos = new Map<string, CardCombo>();
+  const uniqueCombos = new Map<string, WeightedCardCombo>();
   for (const token of tokens) {
-    for (const combo of expandRangeToken(token)) {
-      uniqueCombos.set(comboKey(combo), combo);
+    let handNotation = token;
+    let weight = 1;
+    if (token.includes("@")) {
+      const match = token.match(/^(.*?)@(\d+(?:\.\d+)?)%$/);
+      if (!match || !match[1]) {
+        throw new Error(
+          `Частота в записи "${token}" должна иметь формат @50% или @12.5%.`,
+        );
+      }
+      const percentage = Number(match[2]);
+      if (!Number.isFinite(percentage) || percentage <= 0 || percentage > 100) {
+        throw new Error(
+          `Частота для "${match[1]}" должна быть больше 0% и не превышать 100%.`,
+        );
+      }
+      handNotation = match[1].trim();
+      weight = percentage / 100;
+    }
+
+    const combos = expandRangeToken(handNotation);
+    for (const combo of combos) {
+      const key = comboKey(combo);
+      const existing = uniqueCombos.get(key);
+      if (existing && Math.abs(existing.weight - weight) > 1e-9) {
+        throw new Error(
+          `Комбинация "${key}" входит в диапазон с разными частотами. Убери пересечение или укажи для неё одну частоту.`,
+        );
+      }
+      uniqueCombos.set(key, { combo, weight });
     }
   }
 
   return Array.from(uniqueCombos.values());
+}
+
+export function parseRangeNotation(value: string): CardCombo[] {
+  return parseWeightedRangeNotation(value).map(({ combo }) => combo);
 }
 
 function straightHigh(ranks: number[]): number {
@@ -365,10 +409,10 @@ export function calculateEquityVsRange(
     throw new Error("Одна карта не может одновременно быть в руке и на борде.");
   }
 
-  const allCombos = parseRangeNotation(rangeNotation);
+  const allCombos = parseWeightedRangeNotation(rangeNotation);
   const known = new Set(knownCards);
   const liveCombos = allCombos.filter(
-    ([first, second]) => !known.has(first) && !known.has(second),
+    ({ combo: [first, second] }) => !known.has(first) && !known.has(second),
   );
 
   if (liveCombos.length === 0) {
@@ -382,11 +426,23 @@ export function calculateEquityVsRange(
     );
   }
 
+  const rangeWeightBeforeBlockers = allCombos.reduce(
+    (total, entry) => total + entry.weight,
+    0,
+  );
+  const liveRangeWeight = liveCombos.reduce(
+    (total, entry) => total + entry.weight,
+    0,
+  );
   const missingCards = 5 - boardCards.length;
   let wins = 0;
   let ties = 0;
   let losses = 0;
   let totalOutcomes = 0;
+  let weightedWins = 0;
+  let weightedTies = 0;
+  let weightedLosses = 0;
+  let weightedOutcomes = 0;
 
   const heroEvaluationCards = [
     ...heroCards,
@@ -400,20 +456,30 @@ export function calculateEquityVsRange(
     ...new Array<string>(missingCards).fill("2c"),
   ];
 
-  for (const combo of liveCombos) {
-    villainEvaluationCards[0] = combo[0];
-    villainEvaluationCards[1] = combo[1];
+  for (const entry of liveCombos) {
+    const [firstCard, secondCard] = entry.combo;
+    const { weight } = entry;
+    villainEvaluationCards[0] = firstCard;
+    villainEvaluationCards[1] = secondCard;
 
-    const used = new Set([...knownCards, combo[0], combo[1]]);
+    const used = new Set([...knownCards, firstCard, secondCard]);
     const remaining = FULL_DECK.filter((card) => !used.has(card));
 
     const compareOutcome = () => {
       const heroScore = evaluateSeven(heroEvaluationCards);
       const villainScore = evaluateSeven(villainEvaluationCards);
       totalOutcomes += 1;
-      if (heroScore > villainScore) wins += 1;
-      else if (heroScore < villainScore) losses += 1;
-      else ties += 1;
+      weightedOutcomes += weight;
+      if (heroScore > villainScore) {
+        wins += 1;
+        weightedWins += weight;
+      } else if (heroScore < villainScore) {
+        losses += 1;
+        weightedLosses += weight;
+      } else {
+        ties += 1;
+        weightedTies += weight;
+      }
     };
 
     if (missingCards === 0) {
@@ -438,17 +504,23 @@ export function calculateEquityVsRange(
   }
 
   return {
-    equity: (wins + ties / 2) / totalOutcomes,
-    winRate: wins / totalOutcomes,
-    tieRate: ties / totalOutcomes,
-    lossRate: losses / totalOutcomes,
+    equity: (weightedWins + weightedTies / 2) / weightedOutcomes,
+    winRate: weightedWins / weightedOutcomes,
+    tieRate: weightedTies / weightedOutcomes,
+    lossRate: weightedLosses / weightedOutcomes,
     wins,
     ties,
     losses,
     totalOutcomes,
+    weightedOutcomes,
     rangeCombosBeforeBlockers: allCombos.length,
     liveRangeCombos: liveCombos.length,
     removedCombos: allCombos.length - liveCombos.length,
+    rangeWeightBeforeBlockers,
+    liveRangeWeight,
+    removedRangeWeight: rangeWeightBeforeBlockers - liveRangeWeight,
+    partiallyWeightedCombos: liveCombos.filter((entry) => entry.weight < 1)
+      .length,
     runoutsPerCombo: totalOutcomes / liveCombos.length,
   };
 }
