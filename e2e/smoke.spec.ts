@@ -70,14 +70,11 @@ test("практика открывает следующий уровень по
     await practice.getByRole("button", { name: "Проверить ответ" }).click();
     await expect(practice.getByText("Верно", { exact: true })).toBeVisible();
 
-    await practice
-      .getByRole("button", {
-        name:
-            index === answers.length - 1
-              ? "Завершить уровень"
-              : "Следующая раздача",
-      })
-      .click();
+    const nextButtonName =
+      index === answers.length - 1
+        ? "Завершить уровень"
+        : "Следующая раздача";
+    await practice.getByRole("button", { name: nextButtonName }).click();
   }
 
   await expect(
