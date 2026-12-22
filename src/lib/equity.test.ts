@@ -131,7 +131,9 @@ describe("calculateEquityVsRange", () => {
       "QQ@100%, 22@50%",
     );
 
-    expect(result.equity).toBeCloseTo(0.2, 8);
+    expect(result.equity).toBeCloseTo(0.8, 8);
+    expect(result.winRate).toBeCloseTo(0.8, 8);
+    expect(result.lossRate).toBeCloseTo(0.2, 8);
     expect(result.rangeCombosBeforeBlockers).toBe(12);
     expect(result.liveRangeCombos).toBe(9);
     expect(result.weightedCombosBeforeBlockers).toBe(9);
