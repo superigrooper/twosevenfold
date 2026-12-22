@@ -20,8 +20,11 @@ test("калькулятор Pot Odds показывает порог безуб
   page,
 }) => {
   await page.goto("/training/pot-odds");
-  await expect(page.getByText("Порог безубыточного колла")).toBeVisible();
-  await expect(page.getByText(/25\s*%/)).toBeVisible();
+  const resultsPanel = page.locator(".result-panel");
+  await expect(
+    resultsPanel.getByText("Порог безубыточного колла", { exact: true }),
+  ).toBeVisible();
+  await expect(resultsPanel.getByText(/25\s*%/)).toBeVisible();
 });
 
 test("урок объясняет ауты и пересчитывает вероятность на тёрне", async ({
