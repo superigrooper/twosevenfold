@@ -622,8 +622,8 @@ export default function EquityVsRangeCalculator() {
             <span>
               Эквивалент полных комбинаций после блокеров:{" "}
               <strong>
-                  {decimal.format(result.equity.liveWeightedCombos)}
-                </strong>
+                {decimal.format(result.equity.liveWeightedCombos)}
+              </strong>
             </span>
             <span>
               Удалено блокерами:{" "}
