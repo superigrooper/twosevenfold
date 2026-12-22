@@ -142,10 +142,12 @@ test("калькулятор Equity vs Range позволяет выбирать
     calculator.getByRole("button", { name: "Выбрать слот Борд 3: 2c" }),
   ).toBeVisible();
 
+  await calculator.getByRole("button", { name: "Черви" }).click();
   await expect(
     calculator.getByRole("button", { name: "Выбрать карту Kh" }),
   ).toBeDisabled();
 
+  await calculator.getByRole("button", { name: "Пики" }).click();
   await calculator.getByRole("button", { name: "Выбрать карту Qs" }).click();
   await expect(
     calculator.getByRole("button", { name: "Выбрать слот Hero 1: Qs" }),
