@@ -71,9 +71,7 @@ test("практика открывает следующий уровень по
     await expect(practice.getByText("Верно", { exact: true })).toBeVisible();
 
     const nextButtonName =
-      index === answers.length - 1
-        ? "Завершить уровень"
-        : "Следующая раздача";
+      index === answers.length - 1 ? "Завершить уровень" : "Следующая раздача";
     await practice.getByRole("button", { name: nextButtonName }).click();
   }
 
