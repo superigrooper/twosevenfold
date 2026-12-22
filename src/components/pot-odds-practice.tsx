@@ -42,8 +42,10 @@ export default function PotOddsPractice() {
 
     if (questionIndex === level.questions.length - 1) {
       setLevelFinished(true);
-      if (levelPassed || score + (selectedAnswer === question.correctAnswer ? 1 : 0) >= level.requiredCorrect) {
-        setUnlockedThrough((current) => Math.max(current, activeLevelIndex + 1));
+      if (levelPassed) {
+        setUnlockedThrough((current) =>
+          Math.max(current, activeLevelIndex + 1),
+        );
       }
       return;
     }
@@ -72,8 +74,16 @@ export default function PotOddsPractice() {
   };
 
   return (
-    <div className="practice-exercise" aria-label="Тренировка на практических раздачах">
-      <div className="practice-levels" aria-label="Уровни сложности">
+    <div
+      className="practice-exercise"
+      role="group"
+      aria-label="Тренировка на практических раздачах"
+    >
+      <div
+        className="practice-levels"
+        role="group"
+        aria-label="Уровни сложности"
+      >
         {potOddsPracticeLevels.map((item, index) => {
           const isActive = index === activeLevelIndex;
           const isCompleted = index < unlockedThrough;
@@ -99,7 +109,11 @@ export default function PotOddsPractice() {
               <span className="practice-level-copy">
                 <strong>{item.title}</strong>
                 <small>
-                  {isCompleted ? "Пройден" : isActive ? "Текущий уровень" : "Закрыт"}
+                  {isCompleted
+                    ? "Пройден"
+                    : isActive
+                      ? "Текущий уровень"
+                      : "Закрыт"}
                 </small>
               </span>
             </button>
@@ -156,7 +170,8 @@ export default function PotOddsPractice() {
             <div className="practice-options">
               {question.options.map((option, index) => {
                 const isSelected = selectedAnswer === index;
-                const isCorrect = answerChecked && index === question.correctAnswer;
+                const isCorrect =
+                  answerChecked && index === question.correctAnswer;
                 const isIncorrect = answerChecked && isSelected && !isCorrect;
                 const optionClass = isCorrect
                   ? "practice-option is-correct"

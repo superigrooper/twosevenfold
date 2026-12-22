@@ -431,17 +431,13 @@ export default function PotOddsPage() {
         <h2>Практические раздачи</h2>
         <p>
           Пройди три уровня по порядку: сначала цена колла, затем вероятность
-          попадания в ауты, после — ситуации, где важно учитывать качество
-          аутов и будущие вложения. Для перехода дальше нужно набрать проходной
-          балл.
+          попадания в ауты, после — ситуации, где важно учитывать качество аутов
+          и будущие вложения. Для перехода дальше нужно набрать проходной балл.
         </p>
         <PotOddsPractice />
       </section>
 
-      <section
-        className="lesson-panel lesson-section"
-        id="knowledge-check"
-      >
+      <section className="lesson-panel lesson-section" id="knowledge-check">
         <span className="eyebrow">ПРОВЕРКА ПОНИМАНИЯ</span>
         <h2>Проверь себя</h2>
         <p>
