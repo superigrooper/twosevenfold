@@ -72,7 +72,10 @@ test("практика открывает следующий уровень по
 
     await practice
       .getByRole("button", {
-        name: index === answers.length - 1 ? "Завершить уровень" : "Следующая раздача",
+        name:
+            index === answers.length - 1
+              ? "Завершить уровень"
+              : "Следующая раздача",
       })
       .click();
   }
