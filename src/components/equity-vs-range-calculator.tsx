@@ -464,7 +464,7 @@ export default function EquityVsRangeCalculator() {
                 <span>{suit.label}</span>
               </button>
             ))}
-
+          </fieldset>
 
           <div className="equity-deck-cards">
             {RANKS.map((rank) => {
