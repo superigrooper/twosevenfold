@@ -52,7 +52,7 @@ export default function HomePage() {
             <span className="hero-note">Без аккаунта. Без лишнего шума.</span>
           </div>
         </div>
-        <div className="hero-side" aria-label="Принцип тренажёра">
+        <section className="hero-side" aria-label="Принцип тренажёра">
           <div className="hero-side-top">
             <span className="eyebrow">THE PRINCIPLE</span>
             <span className="hero-number">27</span>
@@ -63,7 +63,7 @@ export default function HomePage() {
             <span>DON&apos;T GUESS</span>
           </div>
           <p>Сильное решение начинается с правильного вопроса.</p>
-        </div>
+        </section>
       </section>
 
       <section className="modules-section" aria-labelledby="modules-heading">
@@ -76,10 +76,16 @@ export default function HomePage() {
         </div>
         <div className="module-grid">
           {modules.map((module) => (
-            <Link className="module-card" href={module.href} key={module.number}>
+            <Link
+              className="module-card"
+              href={module.href}
+              key={module.number}
+            >
               <div className="module-card-top">
                 <span className="module-number">{module.number}</span>
-                <span className="module-arrow" aria-hidden="true">↗</span>
+                <span className="module-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </div>
               <div>
                 <span className="eyebrow">{module.subtitle}</span>
@@ -97,7 +103,9 @@ export default function HomePage() {
 
       <section className="principle-strip">
         <span className="eyebrow">НЕ УГАДЫВАЙ СЛЕДУЮЩУЮ КАРТУ</span>
-        <p>Учись принимать решения, которые остаются правильными на дистанции.</p>
+        <p>
+          Учись принимать решения, которые остаются правильными на дистанции.
+        </p>
       </section>
     </main>
   );

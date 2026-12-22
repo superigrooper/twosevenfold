@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PotOddsCalculator from "@/components/pot-odds-calculator";
 
-export const metadata: Metadata = { title: "Pot Odds" };
+export const metadata: Metadata = {
+  title: "Pot Odds",
+};
 
 export default function PotOddsPage() {
   return (
     <main className="shell main-content training-page">
-      <Link className="back-link" href="/">← Все модули</Link>
+      <Link className="back-link" href="/">
+        ← Все модули
+      </Link>
       <section className="page-intro">
         <span className="eyebrow">МОДУЛЬ 01 / МАТЕМАТИКА РЕШЕНИЙ</span>
         <h1>Pot Odds</h1>

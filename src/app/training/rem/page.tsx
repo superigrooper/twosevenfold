@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import RemWorkflow from "@/components/rem-workflow";
 
-export const metadata: Metadata = { title: "REM" };
+export const metadata: Metadata = {
+  title: "REM",
+};
 
 export default function RemPage() {
   return (
     <main className="shell main-content training-page">
-      <Link className="back-link" href="/">← Все модули</Link>
+      <Link className="back-link" href="/">
+        ← Все модули
+      </Link>
       <section className="page-intro">
         <span className="eyebrow">МОДУЛЬ 03 / ПОСЛЕДОВАТЕЛЬНОСТЬ РЕШЕНИЯ</span>
         <h1>REM</h1>

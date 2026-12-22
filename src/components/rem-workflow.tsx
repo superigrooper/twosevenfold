@@ -15,7 +15,8 @@ const steps = [
     title: "Как твоя рука стоит против диапазона?",
     prompt:
       "Оцени эквити не против одной конкретной руки, а против всего предполагаемого диапазона.",
-    placeholder: "Какие части диапазона ты бьёшь, делишь банк или проигрываешь?…",
+    placeholder:
+      "Какие части диапазона ты бьёшь, делишь банк или проигрываешь?…",
   },
   {
     name: "Maximize",
@@ -47,7 +48,7 @@ export default function RemWorkflow() {
           к следующему шагу.
         </p>
       </div>
-      <div className="rem-step-list" aria-label="Этапы REM">
+      <nav className="rem-step-list" aria-label="Этапы REM">
         {steps.map((item, index) => (
           <button
             className="rem-step"
@@ -59,14 +60,16 @@ export default function RemWorkflow() {
             {index + 1}. {item.name}
           </button>
         ))}
-      </div>
+      </nav>
       <div>
         <span className="eyebrow">
           ШАГ {activeStep + 1} ИЗ {steps.length}
         </span>
         <h2>{step.title}</h2>
         <p className="result-detail">{step.prompt}</p>
-        <label className="field" htmlFor="rem-note">Твои заметки</label>
+        <label className="field" htmlFor="rem-note">
+          Твои заметки
+        </label>
         <textarea
           id="rem-note"
           className="rem-textarea"

@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SprCalculator from "@/components/spr-calculator";
 
-export const metadata: Metadata = { title: "SPR" };
+export const metadata: Metadata = {
+  title: "SPR",
+};
 
 export default function SprPage() {
   return (
     <main className="shell main-content training-page">
-      <Link className="back-link" href="/">← Все модули</Link>
+      <Link className="back-link" href="/">
+        ← Все модули
+      </Link>
       <section className="page-intro">
         <span className="eyebrow">МОДУЛЬ 02 / ПЛАНИРОВАНИЕ РАЗДАЧИ</span>
         <h1>SPR</h1>
