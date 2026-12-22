@@ -168,6 +168,22 @@ test("калькулятор Equity vs Range позволяет выбирать
   ).toBeVisible();
 });
 
+test("калькулятор Equity vs Range учитывает частоты рук", async ({ page }) => {
+  await page.goto("/training/equity-vs-range");
+  const calculator = page.locator(".equity-calculator");
+
+  await calculator
+    .getByRole("textbox", { name: "Диапазон соперника" })
+    .fill("QQ, 22@50%");
+  await calculator.getByRole("button", { name: "Рассчитать equity" }).click();
+
+  const stats = calculator.locator(".equity-combo-stats");
+  await expect(stats).toContainText(
+    "Эквивалент полных комбинаций после блокеров:",
+  );
+  await expect(stats).toContainText("7,5");
+});
+
 test("калькулятор Equity vs Range остаётся в пределах мобильного экрана", async ({
   page,
 }) => {
