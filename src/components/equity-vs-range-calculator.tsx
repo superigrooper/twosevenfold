@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { calculatePotOdds } from "@/lib/poker-math";
 import {
   calculateEquityVsRange,
-  parseCards,
   type EquityVsRangeResult,
+  parseCards,
 } from "@/lib/equity";
+import { calculatePotOdds } from "@/lib/poker-math";
 
 const percent = new Intl.NumberFormat("ru-RU", {
   style: "percent",
@@ -91,9 +91,9 @@ export default function EquityVsRangeCalculator() {
         <span className="eyebrow">ТОЧНЫЙ ПЕРЕБОР КОМБИНАЦИЙ</span>
         <h2>Посчитай equity против диапазона</h2>
         <p>
-          Введи две карты Hero, борд и диапазон соперника. Калькулятор
-          исключит невозможные комбинации и переберёт все оставшиеся
-          варианты тёрна и ривера.
+          Введи две карты Hero, борд и диапазон соперника. Калькулятор исключит
+          невозможные комбинации и переберёт все оставшиеся варианты тёрна и
+          ривера.
         </p>
       </div>
 
@@ -246,9 +246,10 @@ export default function EquityVsRangeCalculator() {
           </div>
 
           <p className="field-note">
-            Каждый оставшийся конкретный набор двух карт считается равновероятным.
-            Проценты частоты отдельных рук пока не задаются. Результат точный
-            для введённого диапазона и всех возможных продолжений борда.
+            Каждый оставшийся конкретный набор двух карт считается
+            равновероятным. Проценты частоты отдельных рук пока не задаются.
+            Результат точный для введённого диапазона и всех возможных
+            продолжений борда.
           </p>
         </div>
       ) : null}

@@ -97,11 +97,7 @@ describe("calculateEquityVsRange", () => {
 
   it("rejects ranges fully blocked by known cards", () => {
     expect(() =>
-      calculateEquityVsRange(
-        ["As", "Ah"],
-        ["Ac", "Ad", "2c"],
-        "AA",
-      ),
+      calculateEquityVsRange(["As", "Ah"], ["Ac", "Ad", "2c"], "AA"),
     ).toThrow(/не осталось/);
   });
 });

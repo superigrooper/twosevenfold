@@ -41,7 +41,10 @@ export function parseCards(
   maxCount: number,
   label: string,
 ): PokerCard[] {
-  const tokens = value.trim().split(/[\s,]+/).filter(Boolean);
+  const tokens = value
+    .trim()
+    .split(/[\s,]+/)
+    .filter(Boolean);
   if (
     tokens.length < minCount ||
     tokens.length > maxCount ||
@@ -92,10 +95,7 @@ function makeCombos(
   if (highRank === lowRank) {
     for (let first = 0; first < SUITS.length; first += 1) {
       for (let second = first + 1; second < SUITS.length; second += 1) {
-        combos.push([
-          highRank + SUITS[first],
-          lowRank + SUITS[second],
-        ]);
+        combos.push([highRank + SUITS[first], lowRank + SUITS[second]]);
       }
     }
     return combos;
@@ -236,7 +236,10 @@ function comboKey(combo: CardCombo): string {
 }
 
 export function parseRangeNotation(value: string): CardCombo[] {
-  const tokens = value.split(",").map((token) => token.trim()).filter(Boolean);
+  const tokens = value
+    .split(",")
+    .map((token) => token.trim())
+    .filter(Boolean);
   if (tokens.length === 0) {
     throw new Error("Укажи диапазон соперника, например QQ+, AJs+, KQo.");
   }
@@ -440,11 +443,7 @@ export function calculateEquityVsRange(
       for (let first = 0; first < remaining.length; first += 1) {
         heroEvaluationCards[5] = remaining[first];
         villainEvaluationCards[5] = remaining[first];
-        for (
-          let second = first + 1;
-          second < remaining.length;
-          second += 1
-        ) {
+        for (let second = first + 1; second < remaining.length; second += 1) {
           heroEvaluationCards[6] = remaining[second];
           villainEvaluationCards[6] = remaining[second];
           compareOutcome();
