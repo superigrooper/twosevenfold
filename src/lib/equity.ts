@@ -186,7 +186,7 @@ function expandRangeToken(token: string): CardCombo[] {
     const start = rankIndex(startLow);
     const high = rankIndex(highRank);
     if (start >= high) {
-      throw new Error('Диапазон "' + token + '" записан в неверном порядке.');
+      throw new Error(`Диапазон "${token}" записан в неверном порядке.`);
     }
     const mode: SuitMode =
       suffix === "s" ? "suited" : suffix === "o" ? "offsuit" : "any";
