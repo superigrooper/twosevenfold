@@ -14,6 +14,9 @@ const percent = new Intl.NumberFormat("ru-RU", {
   maximumFractionDigits: 1,
 });
 const integer = new Intl.NumberFormat("ru-RU");
+const decimal = new Intl.NumberFormat("ru-RU", {
+  maximumFractionDigits: 2,
+});
 
 const RANKS = [
   "A",
@@ -123,7 +126,7 @@ export default function EquityVsRangeCalculator() {
   });
   const [activeSuit, setActiveSuit] =
     useState<(typeof SUITS)[number]["code"]>("s");
-  const [range, setRange] = useState("QQ-JJ, 77, 22, KQ");
+  const [range, setRange] = useState("QQ-JJ, 77@50%, 22, KQ@25%");
   const [pot, setPot] = useState("150");
   const [call, setCall] = useState("50");
   const [result, setResult] = useState<CalculationResult | null>(null);
@@ -499,10 +502,13 @@ export default function EquityVsRangeCalculator() {
               autoComplete="off"
               value={range}
               onChange={(event) => updateRange(event.target.value)}
-              placeholder="QQ-JJ, 77, 22, KQ"
+              placeholder="QQ-JJ, 77@50%, 22, KQ@25%"
               aria-label="Диапазон соперника"
             />
-            <small>Комбинации через запятую: QQ+, AKs, AJo+, KQ.</small>
+            <small>
+              Без суффикса — 100%. Частоту можно задать для всей записи:
+              AKs@100%, AKo@50%. Значение 0% исключает руку.
+            </small>
           </label>
         </div>
 
@@ -608,6 +614,16 @@ export default function EquityVsRangeCalculator() {
               <strong>{integer.format(result.equity.liveRangeCombos)}</strong>
             </span>
             <span>
+              Эквивалент полных комбинаций до блокеров:{" "}
+              <strong>
+                {decimal.format(result.equity.weightedCombosBeforeBlockers)}
+              </strong>
+            </span>
+            <span>
+              Эквивалент полных комбинаций после блокеров:{" "}
+              <strong>{decimal.format(result.equity.liveWeightedCombos)}</strong>
+            </span>
+            <span>
               Удалено блокерами:{" "}
               <strong>{integer.format(result.equity.removedCombos)}</strong>
             </span>
@@ -618,10 +634,10 @@ export default function EquityVsRangeCalculator() {
           </div>
 
           <p className="field-note">
-            Каждый оставшийся конкретный набор двух карт считается
-            равновероятным. Проценты частоты отдельных рук пока не задаются.
-            Результат точный для введённого диапазона и всех возможных
-            продолжений борда.
+            Частота применяется к каждой конкретной комбинации руки. Например,
+            AKs@50% означает, что каждая из четырёх одномастных комбинаций
+            участвует с половинным весом. Результат учитывает заданные частоты
+            и все возможные продолжения борда.
           </p>
         </div>
       ) : null}
