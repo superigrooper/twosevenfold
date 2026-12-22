@@ -229,15 +229,12 @@ function comboKey(combo: CardCombo): string {
   return [...combo].sort().join("");
 }
 
-
 export interface WeightedCardCombo {
   combo: CardCombo;
   weight: number;
 }
 
-export function parseWeightedRangeNotation(
-  value: string,
-): WeightedCardCombo[] {
+export function parseWeightedRangeNotation(value: string): WeightedCardCombo[] {
   const tokens = value
     .split(",")
     .map((token) => token.trim())

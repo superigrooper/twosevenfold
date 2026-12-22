@@ -25,7 +25,6 @@ describe("parseRangeNotation", () => {
     expect(parseRangeNotation("AK, AKs")).toHaveLength(16);
   });
 
-
   it("applies explicit frequencies and defaults omitted frequencies to 100%", () => {
     const range = parseWeightedRangeNotation("AKs@50%, AKo@25%, QQ+");
     expect(range).toHaveLength(34);
@@ -44,7 +43,9 @@ describe("parseRangeNotation", () => {
 
   it("rejects malformed or out-of-range frequencies", () => {
     expect(() => parseWeightedRangeNotation("AKs@0%")).toThrow(/больше 0%/);
-    expect(() => parseWeightedRangeNotation("AKs@120%")).toThrow(/не превышать 100%/);
+    expect(() => parseWeightedRangeNotation("AKs@120%")).toThrow(
+      /не превышать 100%/,
+    );
     expect(() => parseWeightedRangeNotation("AKs@50")).toThrow(/формат/);
   });
 
@@ -112,7 +113,6 @@ describe("calculateEquityVsRange", () => {
     expect(result.runoutsPerCombo).toBe(44);
     expect(result.totalOutcomes).toBe(264);
   });
-
 
   it("weights each hand class by its specified frequency", () => {
     const result = calculateEquityVsRange(
