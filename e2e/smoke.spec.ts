@@ -16,8 +16,30 @@ test("главная страница открывает три учебных �
   ).toBeVisible();
 });
 
-test("калькулятор Pot Odds показывает пороговую эквити", async ({ page }) => {
+test("калькулятор Pot Odds показывает порог безубыточного колла", async ({ page }) => {
   await page.goto("/training/pot-odds");
-  await expect(page.getByText("Минимальная эквити для колла")).toBeVisible();
+  await expect(page.getByText("Порог безубыточного колла")).toBeVisible();
   await expect(page.getByText(/25\s*%/)).toBeVisible();
+});
+
+test("урок объясняет ауты и пересчитывает вероятность на тёрне", async ({ page }) => {
+  await page.goto("/training/pot-odds");
+  await expect(
+    page.getByRole("heading", { name: "Что такое ауты" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Дисконтирование аутов" }),
+  ).toBeVisible();
+  const exactChance = page.locator(".outs-result").first();
+  await expect(exactChance).toContainText("35,0");
+  await page.getByRole("button", { name: /Тёрн/ }).click();
+  await expect(exactChance).toContainText("19,6");
+});
+
+test("проверка знаний показывает объяснение после ответа", async ({ page }) => {
+  await page.goto("/training/pot-odds");
+  await page.getByRole("button", { name: "20%", exact: true }).click();
+  await page.getByRole("button", { name: "Проверить ответ" }).click();
+  await expect(page.getByText("Верно")).toBeVisible();
+  await expect(page.getByText(/После колла банк составит 150/)).toBeVisible();
 });

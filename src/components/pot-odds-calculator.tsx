@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { calculateCallEv, calculatePotOdds } from "@/lib/poker-math";
+import { calculatePotOdds } from "@/lib/poker-math";
 
 const money = new Intl.NumberFormat("ru-RU", {
   maximumFractionDigits: 2,
@@ -14,43 +14,45 @@ function formatPercent(value: number): string {
   }).format(value);
 }
 
+function formatRatio(value: number): string {
+  if (Number.isInteger(value)) return String(value);
+  return String(Number(value.toFixed(2)));
+}
+
 export default function PotOddsCalculator() {
   const [pot, setPot] = useState("30");
   const [call, setCall] = useState("10");
-  const [equity, setEquity] = useState("30");
 
   const result = useMemo(() => {
     const potValue = Number(pot);
     const callValue = Number(call);
-    const equityValue = Number(equity) / 100;
     if (
       !Number.isFinite(potValue) ||
       !Number.isFinite(callValue) ||
-      !Number.isFinite(equityValue) ||
       potValue < 0 ||
       callValue < 0 ||
-      equityValue < 0 ||
-      equityValue > 1 ||
       potValue + callValue <= 0
     ) {
       return null;
     }
-    const odds = calculatePotOdds(potValue, callValue);
     return {
-      ...odds,
-      callEv: calculateCallEv(potValue, callValue, equityValue),
+      ...calculatePotOdds(potValue, callValue),
+      ratio: callValue > 0 ? potValue / callValue : null,
     };
-  }, [call, equity, pot]);
+  }, [call, pot]);
 
   return (
-    <section className="calculator-layout" aria-label="Калькулятор Pot Odds">
+    <section
+      className="calculator-layout"
+      aria-label="Калькулятор Pot Odds"
+    >
       <div className="panel">
         <div className="panel-heading">
-          <span className="eyebrow">ВВОДНЫЕ ДАННЫЕ</span>
-          <h2>Ситуация перед коллом</h2>
+          <span className="eyebrow">ИНТЕРАКТИВНЫЙ РАСЧЁТ</span>
+          <h2>Цена колла</h2>
           <p>
-            Укажи размер банка, который уже включает ставку соперника, и сумму,
-            которую тебе осталось доставить.
+            Введи банк после ставки соперника и сумму, которую тебе осталось
+            доставить. Твоего предположения об эквити пока не требуется.
           </p>
         </div>
         <div className="field-grid">
@@ -76,49 +78,30 @@ export default function PotOddsCalculator() {
               inputMode="decimal"
             />
           </label>
-          <label className="field">
-            Твоя оценка эквити, %
-            <input
-              type="number"
-              min="0"
-              max="100"
-              step="1"
-              value={equity}
-              onChange={(event) => setEquity(event.target.value)}
-              inputMode="decimal"
-            />
-          </label>
         </div>
       </div>
       <div className="result-panel" aria-live="polite">
         <div>
-          <span className="result-label">Минимальная эквити для колла</span>
-          {result ? (
-            <div className="result-value">
-              {formatPercent(result.requiredEquity)}
-            </div>
-          ) : (
-            <div className="result-value">—</div>
-          )}
-          {result ? (
-            <p className="result-detail">
-              После колла банк составит {money.format(result.potAfterCall)}.
-            </p>
-          ) : (
-            <p className="result-detail">
-              Проверь ввод: итоговый банк должен быть больше нуля.
-            </p>
-          )}
-        </div>
-        {result && (
+          <span className="result-label">Текущие Pot Odds</span>
+          <div className="result-value">
+            {result?.ratio === null || !result ? "—" : formatRatio(result.ratio) + " : 1"}
+          </div>
           <p className="result-detail">
-            EV колла при указанной эквити:{" "}
-            <strong>
-              {result.callEv >= 0 ? "+" : ""}
-              {money.format(result.callEv)}
-            </strong>
+            {result
+              ? "После колла в банке будет " + money.format(result.potAfterCall) + "."
+              : "Проверь ввод: итоговый банк должен быть больше нуля."}
           </p>
-        )}
+        </div>
+        <div>
+          <span className="result-label">Порог безубыточного колла</span>
+          <div className="result-value result-value-secondary">
+            {result ? formatPercent(result.requiredEquity) : "—"}
+          </div>
+          <p className="result-detail">
+            Это требуемая доля итогового банка, а не оценка силы твоей руки.
+            Сравнивать её с эквити будем в следующем учебном блоке.
+          </p>
+        </div>
       </div>
     </section>
   );

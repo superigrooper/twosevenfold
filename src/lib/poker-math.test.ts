@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calculateCallEv,
+  calculateOutsProbability,
   calculatePotOdds,
   calculateSpr,
   getSprCategory,
@@ -33,6 +34,34 @@ describe("calculateCallEv", () => {
 
   it("rejects equity outside zero and one", () => {
     expect(() => calculateCallEv(30, 10, 1.2)).toThrow(RangeError);
+  });
+});
+
+describe("calculateOutsProbability", () => {
+  it("calculates the exact flop-to-river chance for nine outs", () => {
+    const result = calculateOutsProbability(9, 2);
+    expect(result.exactProbability).toBeCloseTo(0.3497, 4);
+    expect(result.shortcutProbability).toBeCloseTo(0.36);
+  });
+
+  it("calculates the exact turn-to-river chance for nine outs", () => {
+    const result = calculateOutsProbability(9, 1);
+    expect(result.exactProbability).toBeCloseTo(9 / 46);
+    expect(result.shortcutProbability).toBeCloseTo(0.18);
+  });
+
+  it("returns zero probability for zero outs", () => {
+    expect(calculateOutsProbability(0, 2).exactProbability).toBe(0);
+  });
+
+  it("does not allow the shortcut estimate to exceed 100 percent", () => {
+    expect(calculateOutsProbability(30, 2).shortcutProbability).toBe(1);
+  });
+
+  it("rejects negative, fractional and impossible out counts", () => {
+    expect(() => calculateOutsProbability(-1, 2)).toThrow(RangeError);
+    expect(() => calculateOutsProbability(2.5, 1)).toThrow(RangeError);
+    expect(() => calculateOutsProbability(47, 2)).toThrow(RangeError);
   });
 });
 
