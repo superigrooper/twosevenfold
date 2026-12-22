@@ -24,7 +24,7 @@ test("калькулятор Pot Odds показывает порог безуб
   await expect(
     resultsPanel.getByText("Порог безубыточного колла", { exact: true }),
   ).toBeVisible();
-  await expect(resultsPanel.getByText(/25\\s*%/)).toBeVisible();
+  await expect(resultsPanel.getByText(/25\s*%/)).toBeVisible();
 });
 
 test("урок объясняет ауты и пересчитывает вероятность на тёрне", async ({
