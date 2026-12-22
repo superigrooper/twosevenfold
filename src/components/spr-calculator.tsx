@@ -43,6 +43,7 @@ export default function SprCalculator() {
           <label className="field">
             Эффективный стек
             <input
+              suppressHydrationWarning
               type="number"
               min="0"
               step="1"
@@ -54,6 +55,7 @@ export default function SprCalculator() {
           <label className="field">
             Размер банка
             <input
+              suppressHydrationWarning
               type="number"
               min="0.01"
               step="1"

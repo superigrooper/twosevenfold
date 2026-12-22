@@ -56,6 +56,7 @@ export default function PotOddsCalculator() {
           <label className="field">
             Банк до твоего колла
             <input
+              suppressHydrationWarning
               type="number"
               min="0"
               step="0.5"
@@ -67,6 +68,7 @@ export default function PotOddsCalculator() {
           <label className="field">
             Сумма колла
             <input
+              suppressHydrationWarning
               type="number"
               min="0"
               step="0.5"

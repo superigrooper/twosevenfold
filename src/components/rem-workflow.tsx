@@ -71,6 +71,7 @@ export default function RemWorkflow() {
           Твои заметки
         </label>
         <textarea
+          suppressHydrationWarning
           id="rem-note"
           className="rem-textarea"
           value={notes[activeStep]}

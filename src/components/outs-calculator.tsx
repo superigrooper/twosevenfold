@@ -38,6 +38,7 @@ export default function OutsCalculator() {
         <label className="field">
           Сколько у тебя чистых аутов?
           <input
+            suppressHydrationWarning
             aria-label="Количество чистых аутов"
             type="number"
             min="0"
