@@ -18,7 +18,12 @@ export default function RootLayout({
 }>) {
   // Mobile Chrome can inject Google Cast metadata into <html> before hydration.
   return (
-    <html lang="ru" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="ru"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
         <SiteHeader />
         {children}
