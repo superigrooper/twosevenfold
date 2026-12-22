@@ -52,9 +52,7 @@ export function parseCards(
   ) {
     const expected =
       minCount === maxCount ? String(minCount) : minCount + "–" + maxCount;
-    throw new Error(
-      label + ": укажи " + expected + " карты, например As Kh.",
-    );
+    throw new Error(label + ": укажи " + expected + " карты, например As Kh.");
   }
 
   const cards = tokens.map((token) => {
@@ -214,9 +212,7 @@ function expandRangeToken(token: string): CardCombo[] {
     }
     if (rankIndex(firstRank) < rankIndex(secondRank)) {
       throw new Error(
-        'В руке "' +
-          token +
-          '" сначала указывай старшую карту, например AKs.',
+        'В руке "' + token + '" сначала указывай старшую карту, например AKs.',
       );
     }
     const mode: SuitMode =
