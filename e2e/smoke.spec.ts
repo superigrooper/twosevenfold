@@ -50,3 +50,60 @@ test("проверка знаний показывает объяснение п
   await expect(page.getByText("Верно")).toBeVisible();
   await expect(page.getByText(/После колла банк составит 150/)).toBeVisible();
 });
+
+
+test("практика открывает следующий уровень после успешного прохождения", async ({
+  page,
+}) => {
+  await page.goto("/training/pot-odds#practice");
+  const practice = page.locator(".practice-exercise");
+
+  await expect(
+    practice.getByRole("heading", { name: "Цена колла" }),
+  ).toBeVisible();
+  await expect(
+    practice.getByRole("button", { name: "Ауты и вероятность" }),
+  ).toBeDisabled();
+
+  const answers = ["20%", "25%", "50%"];
+  for (const [index, answer] of answers.entries()) {
+    await practice.getByRole("button", { name: answer, exact: true }).click();
+    await practice.getByRole("button", { name: "Проверить ответ" }).click();
+    await expect(practice.getByText("Верно", { exact: true })).toBeVisible();
+
+    await practice
+      .getByRole("button", {
+        name: index === answers.length - 1 ? "Завершить уровень" : "Следующая раздача",
+      })
+      .click();
+  }
+
+  await expect(
+    practice.getByRole("heading", { name: "Уровень пройден" }),
+  ).toBeVisible();
+  await practice
+    .getByRole("button", { name: "Перейти к следующему уровню" })
+    .click();
+  await expect(
+    practice.getByRole("heading", { name: "Ауты и вероятность" }),
+  ).toBeVisible();
+});
+
+test("практические раздачи не создают горизонтального переполнения на телефоне", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/training/pot-odds#practice");
+
+  await expect(
+    page.getByRole("heading", { name: "Практические раздачи" }),
+  ).toBeVisible();
+
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(
+    dimensions.viewportWidth,
+  );
+});

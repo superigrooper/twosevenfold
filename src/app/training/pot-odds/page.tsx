@@ -3,6 +3,7 @@ import Link from "next/link";
 import OutsCalculator from "@/components/outs-calculator";
 import PotOddsCalculator from "@/components/pot-odds-calculator";
 import PotOddsKnowledgeCheck from "@/components/pot-odds-knowledge-check";
+import PotOddsPractice from "@/components/pot-odds-practice";
 
 export const metadata: Metadata = {
   title: "Pot Odds и ауты",
@@ -35,6 +36,7 @@ export default function PotOddsPage() {
         <a href="#implied-odds">Потенциальные шансы</a>
         <a href="#blockers">Блокеры</a>
         <a href="#practice">Практика</a>
+        <a href="#knowledge-check">Проверка знаний</a>
       </nav>
 
       <section className="lesson-panel lesson-section" id="pot-odds">
@@ -425,6 +427,21 @@ export default function PotOddsPage() {
       </section>
 
       <section className="lesson-panel lesson-section" id="practice">
+        <span className="eyebrow">08 / ПРАКТИКА</span>
+        <h2>Практические раздачи</h2>
+        <p>
+          Пройди три уровня по порядку: сначала цена колла, затем вероятность
+          попадания в ауты, после — ситуации, где важно учитывать качество
+          аутов и будущие вложения. Для перехода дальше нужно набрать проходной
+          балл.
+        </p>
+        <PotOddsPractice />
+      </section>
+
+      <section
+        className="lesson-panel lesson-section"
+        id="knowledge-check"
+      >
         <span className="eyebrow">ПРОВЕРКА ПОНИМАНИЯ</span>
         <h2>Проверь себя</h2>
         <p>
