@@ -126,9 +126,7 @@ test("страница Equity vs Range считает диапазон и сра
   await expect(
     calculator.getByText("Порог Pot Odds", { exact: true }),
   ).toBeVisible();
-  await expect(
-    calculator.getByText("Осталось после блокеров:"),
-  ).toBeVisible();
+  await expect(calculator.getByText("Осталось после блокеров:")).toBeVisible();
 });
 
 test("урок Pot Odds ведёт к следующему блоку Equity vs Range", async ({
