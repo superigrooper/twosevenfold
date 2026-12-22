@@ -208,11 +208,11 @@ function expandRangeToken(token: string): CardCombo[] {
     const secondRank = match[2];
     const suffix = match[3];
     if (firstRank === secondRank) {
-      throw new Error('Карманная пара "' + token + '" записана неверно.');
+      throw new Error(`Карманная пара "${token}" записана неверно.`);
     }
     if (rankIndex(firstRank) < rankIndex(secondRank)) {
       throw new Error(
-        'В руке "' + token + '" сначала указывай старшую карту, например AKs.',
+        `В руке "${token}" сначала указывай старшую карту, например AKs.`,
       );
     }
     const mode: SuitMode =

@@ -15,7 +15,21 @@ const percent = new Intl.NumberFormat("ru-RU", {
 });
 const integer = new Intl.NumberFormat("ru-RU");
 
-const RANKS = ["A", "K", "Q", "J", "T", "9", "8", "7", "6", "5", "4", "3", "2"] as const;
+const RANKS = [
+  "A",
+  "K",
+  "Q",
+  "J",
+  "T",
+  "9",
+  "8",
+  "7",
+  "6",
+  "5",
+  "4",
+  "3",
+  "2",
+] as const;
 
 const SUITS = [
   { code: "s", symbol: "♠", label: "Пики", tone: "black" },
@@ -107,7 +121,8 @@ export default function EquityVsRangeCalculator() {
     section: "hero",
     index: 0,
   });
-  const [activeSuit, setActiveSuit] = useState<(typeof SUITS)[number]["code"]>("s");
+  const [activeSuit, setActiveSuit] =
+    useState<(typeof SUITS)[number]["code"]>("s");
   const [range, setRange] = useState("QQ-JJ, 77, 22, KQ");
   const [pot, setPot] = useState("150");
   const [call, setCall] = useState("50");
@@ -318,7 +333,7 @@ export default function EquityVsRangeCalculator() {
 
                 return (
                   <button
-                    key={`hero-${index}`}
+                    key={index === 0 ? "hero-card-one" : "hero-card-two"}
                     type="button"
                     className={
                       isActive
@@ -355,7 +370,17 @@ export default function EquityVsRangeCalculator() {
 
                 return (
                   <button
-                    key={`board-${index}`}
+                    key={
+                      index === 0
+                        ? "board-flop-one"
+                        : index === 1
+                          ? "board-flop-two"
+                          : index === 2
+                            ? "board-flop-three"
+                            : index === 3
+                              ? "board-turn"
+                              : "board-river"
+                    }
                     type="button"
                     className={
                       isActive
@@ -411,7 +436,7 @@ export default function EquityVsRangeCalculator() {
             </span>
           </div>
 
-          <div className="equity-suit-tabs" aria-label="Выбор масти">
+          <div className="equity-suit-tabs" role="group" aria-label="Выбор масти">
             {SUITS.map((suit) => (
               <button
                 key={suit.code}
