@@ -5,7 +5,11 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link className="brand" href="/" aria-label="TWOSEVENFOLD — на главную">
+        <Link
+          className="brand"
+          href="/"
+          aria-label="TWOSEVENFOLD — на главную"
+        >
           <span className="brand-mark">27</span>
           <span>TWOSEVENFOLD</span>
         </Link>
@@ -13,7 +17,9 @@ export default function SiteHeader() {
           <Link href="/training/pot-odds">Pot Odds</Link>
           <Link href="/training/spr">SPR</Link>
           <Link href="/training/rem">REM</Link>
-          <Link className="hidden md:inline" href="/reference">Справочник</Link>
+          <Link className="hidden md:inline" href="/reference">
+            Справочник
+          </Link>
         </nav>
         <ThemeToggle />
       </div>

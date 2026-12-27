@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { handbookSections, termCategories, terms } from "@/data/poker-terms";
 import { combinations } from "@/data/hand-combinations";
 import type { HandbookSectionId } from "@/data/poker-terms";
+import { handbookSections, termCategories, terms } from "@/data/poker-terms";
 
 type ReferenceView = "terms" | "combinations";
 
 export default function ReferencePage() {
-  const [activeSection, setActiveSection] = useState<HandbookSectionId>("basics");
+  const [activeSection, setActiveSection] =
+    useState<HandbookSectionId>("basics");
   const [activeView, setActiveView] = useState<ReferenceView>("terms");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
 
-  const section = handbookSections.find((item) => item.id === activeSection) ??
+  const section =
+    handbookSections.find((item) => item.id === activeSection) ??
     handbookSections[0];
   const currentTerms = terms.filter((item) => item.section === activeSection);
   const categories = termCategories[activeSection];
@@ -23,7 +25,8 @@ export default function ReferencePage() {
   const filteredTerms = useMemo(
     () =>
       currentTerms.filter((term) => {
-        const matchesCategory = category === "all" || term.category === category;
+        const matchesCategory =
+          category === "all" || term.category === category;
         const searchable = [
           term.title,
           term.english,
@@ -33,38 +36,57 @@ export default function ReferencePage() {
           term.note ?? "",
           term.keywords ?? "",
           ...(term.details ?? []),
-        ].join(" ").toLocaleLowerCase("ru");
+        ]
+          .join(" ")
+          .toLocaleLowerCase("ru");
+
         return matchesCategory && searchable.includes(normalizedQuery);
       }),
     [category, currentTerms, normalizedQuery],
   );
 
   const visibleCategories = categories.filter(
-    (item) => item.id !== "all" && filteredTerms.some((term) => term.category === item.id),
+    (item) =>
+      item.id !== "all" &&
+      filteredTerms.some((term) => term.category === item.id),
   );
 
   return (
     <main className="shell main-content learning-page">
-      <Link className="back-link" href="/">← На главную</Link>
+      <Link className="back-link" href="/">
+        ← На главную
+      </Link>
       <section className="page-intro">
         <span className="eyebrow">ПОКЕРНАЯ БАЗА ЗНАНИЙ</span>
         <h1>Справочник игрока</h1>
         <p>
           Термины, математические понятия, комбинации и правила покерных
-          дисциплин. Используй справочник для повторения материала и переходи
-          к интерактивным тренировкам, чтобы закрепить понимание на практике.
+          дисциплин. Используй справочник для повторения материала и переходи к
+          интерактивным тренировкам, чтобы закрепить понимание на практике.
         </p>
       </section>
 
-      <div className="lesson-nav" aria-label="Справочные разделы">
-        <button className="button button-secondary" type="button" aria-pressed={activeView === "terms"} onClick={() => setActiveView("terms")}>
+      <nav className="lesson-nav" aria-label="Справочные разделы">
+        <button
+          className="button button-secondary"
+          type="button"
+          aria-pressed={activeView === "terms"}
+          onClick={() => setActiveView("terms")}
+        >
           Понятия и термины
         </button>
-        <button className="button button-secondary" type="button" aria-pressed={activeView === "combinations"} onClick={() => setActiveView("combinations")}>
+        <button
+          className="button button-secondary"
+          type="button"
+          aria-pressed={activeView === "combinations"}
+          onClick={() => setActiveView("combinations")}
+        >
           Комбинации
         </button>
-        <Link className="button button-secondary" href="/reference/rules">Правила покера</Link>
-      </div>
+        <Link className="button button-secondary" href="/reference/rules">
+          Правила покера
+        </Link>
+      </nav>
 
       {activeView === "terms" ? (
         <section className="lesson-panel">
@@ -84,7 +106,11 @@ export default function ReferencePage() {
                 type="button"
                 key={item.id}
                 aria-pressed={activeSection === item.id}
-                onClick={() => { setActiveSection(item.id); setCategory("all"); setQuery(""); }}
+                onClick={() => {
+                  setActiveSection(item.id);
+                  setCategory("all");
+                  setQuery("");
+                }}
               >
                 {item.label}
               </button>
@@ -93,12 +119,24 @@ export default function ReferencePage() {
 
           <label className="field">
             Поиск по термину или определению
-            <input data-testid="handbook-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Например: эквити, рейк, аддон, ICM..." />
+            <input
+              data-testid="handbook-search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Например: эквити, рейк, аддон, ICM..."
+            />
           </label>
 
           <nav className="lesson-nav" aria-label="Категории словаря">
             {categories.map((item) => (
-              <button className="button button-secondary" type="button" key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>
+              <button
+                className="button button-secondary"
+                type="button"
+                key={item.id}
+                aria-pressed={category === item.id}
+                onClick={() => setCategory(item.id)}
+              >
                 {item.label}
               </button>
             ))}
@@ -112,29 +150,67 @@ export default function ReferencePage() {
             <div className="learning-note">
               <strong>Ничего не найдено</strong>
               <p>Измени поисковый запрос или сбрось выбранную категорию.</p>
-              <button className="button button-secondary" type="button" onClick={() => { setQuery(""); setCategory("all"); }}>
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("all");
+                }}
+              >
                 Сбросить поиск
               </button>
             </div>
           ) : (
-            <div data-testid="handbook-terms" className="grid gap-3 md:grid-cols-2">
+            <div
+              data-testid="handbook-terms"
+              className="grid gap-3 md:grid-cols-2"
+            >
               {visibleCategories.map((item) => (
-                <section className="md:col-span-2" key={item.id} aria-label={item.label}>
-                  <h3 className="mb-3 border-l-2 border-[var(--ru-color-accent)] pl-3 text-lg font-semibold">{item.label}</h3>
+                <section
+                  className="md:col-span-2"
+                  key={item.id}
+                  aria-label={item.label}
+                >
+                  <h3 className="mb-3 border-l-2 border-[var(--ru-color-accent)] pl-3 text-lg font-semibold">
+                    {item.label}
+                  </h3>
                   <div className="grid gap-3 md:grid-cols-2">
-                    {filteredTerms.filter((term) => term.category === item.id).map((term) => (
-                      <article className="lesson-mini-card" data-testid="handbook-term-card" key={term.english}>
-                        <div>
-                          <strong>{term.title}</strong>
-                          <span className="ml-2 text-xs text-[var(--ru-color-text-subtle)]">{term.english}</span>
-                        </div>
-                        <p>{term.descr}</p>
-                        {term.details?.map((detail) => <p key={detail}>{detail}</p>)}
-                        {term.formula && <div className="formula-row"><span>Формула</span><strong>{term.formula}</strong></div>}
-                        {term.example && <p><strong>Пример. </strong>{term.example}</p>}
-                        {term.note && <p className="field-note">{term.note}</p>}
-                      </article>
-                    ))}
+                    {filteredTerms
+                      .filter((term) => term.category === item.id)
+                      .map((term) => (
+                        <article
+                          className="lesson-mini-card"
+                          data-testid="handbook-term-card"
+                          key={term.english}
+                        >
+                          <div>
+                            <strong>{term.title}</strong>
+                            <span className="ml-2 text-xs text-[var(--ru-color-text-subtle)]">
+                              {term.english}
+                            </span>
+                          </div>
+                          <p>{term.descr}</p>
+                          {term.details?.map((detail) => (
+                            <p key={detail}>{detail}</p>
+                          ))}
+                          {term.formula && (
+                            <div className="formula-row">
+                              <span>Формула</span>
+                              <strong>{term.formula}</strong>
+                            </div>
+                          )}
+                          {term.example && (
+                            <p>
+                              <strong>Пример. </strong>
+                              {term.example}
+                            </p>
+                          )}
+                          {term.note && (
+                            <p className="field-note">{term.note}</p>
+                          )}
+                        </article>
+                      ))}
                   </div>
                 </section>
               ))}
@@ -156,15 +232,23 @@ export default function ReferencePage() {
           </div>
           <div className="grid gap-3">
             {combinations.map((hand, index) => (
-              <Link className="module-card" href={hand.path} key={hand.slug}>
+              <Link
+                className="module-card"
+                href={hand.path}
+                key={hand.slug}
+              >
                 <div className="module-card-top">
                   <span className="module-number">#{index + 1}</span>
-                  <span className="module-arrow" aria-hidden="true">↗</span>
+                  <span className="module-arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </div>
                 <div>
                   <h3>{hand.name}</h3>
                   <p>{hand.desc}</p>
-                  <p className="mt-3 font-mono text-sm text-[var(--ru-color-text)]">{hand.example}</p>
+                  <p className="mt-3 font-mono text-sm text-[var(--ru-color-text)]">
+                    {hand.example}
+                  </p>
                 </div>
                 <div className="module-card-footer">
                   <span>СТАРШИНСТВО РУК</span>

@@ -3,7 +3,8 @@ import "./reference.css";
 
 export const metadata: Metadata = {
   title: "Справочник игрока",
-  description: "Покерные понятия, математика, термины кэш-игры и турниров, комбинации и правила дисциплин.",
+  description:
+    "Покерные понятия, математика, термины кэш-игры и турниров, комбинации и правила дисциплин.",
 };
 
 export default function ReferenceLayout({
