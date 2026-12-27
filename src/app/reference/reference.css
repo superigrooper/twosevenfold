@@ -10,6 +10,8 @@
   --ru-color-on-accent: var(--accent-ink);
   --ru-color-focus: var(--accent);
   --ru-color-warning: #d3a15b;
+  --ru-color-danger: #d45e67;
+  --ru-color-success: #2f9d74;
 }
 
 .rules-page {

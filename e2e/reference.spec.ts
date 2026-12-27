@@ -29,7 +29,11 @@ test("справочник ищет термины и открывает стр�
   await page.getByRole("button", { name: "Комбинации" }).click();
   await page.getByRole("link", { name: /Роял-Флэш/ }).click();
   await expect(page).toHaveURL(/\/reference\/combinations\/royal-flush$/);
-  await expect(page.getByRole("heading", { name: "Роял-Флэш" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: /Роял-Флеш \(Royal Flush\): Сильнейшая рука/,
+    }),
+  ).toBeVisible();
 });
 
 test("раздел правил открывает дисциплины и страницу H.O.R.S.E.", async ({
