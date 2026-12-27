@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function StudRules() {
+export default function RoyalFlushPage() {
   return (
     <div
       className={`min-h-screen transition-colors duration-200 p-4 md:p-8 flex flex-col items-center justify-center font-sans`}
@@ -43,9 +43,9 @@ export default function StudRules() {
             <p className="mb-4">
               <strong>Роял-Флеш (Royal Flush / Королевский Флеш)</strong> — это
               самая сильная и редкая комбинация в классических видах покера
-              (Техасский Холдем, Омаха). Она состоит из **пяти старших
-              одномастных карт от Десятки до Туза**. По своей сути это просто
-              самый старший вариант *Стрит-Флеша*, однако из-за своей
+              (Техасский Холдем, Омаха). Она состоит из <strong>пяти старших
+              одномастных карт от Десятки до Туза</strong>. По своей сути это просто
+              самый старший вариант <em>Стрит-Флеша</em>, однако из-за своей
               уникальности он вынесен на первое место в табели о рангах.
             </p>
 

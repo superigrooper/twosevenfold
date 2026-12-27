@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function StudRules() {
+export default function FourOfAKindPage() {
   return (
     <div
       className={`min-h-screen transition-colors duration-200 p-4 md:p-8 flex flex-col items-center justify-center font-sans`}
@@ -81,7 +81,7 @@ export default function StudRules() {
             <p className="mb-4">
               Поскольку итоговая покерная рука всегда формируется ровно из 5
               карт, при составлении Каре свободное пятое место занимает
-              **кикер**. В большинстве раздач номинал Каре у игроков отличается,
+              <strong>кикер</strong>. В большинстве раздач номинал Каре у игроков отличается,
               но бывают ситуации, когда кикер становится единственным фактором
               победы.
             </p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function StudRules() {
+export default function HighCardPage() {
   return (
     <div
       className={`min-h-screen transition-colors duration-200 p-4 md:p-8 flex flex-col items-center justify-center font-sans`}
@@ -45,7 +45,7 @@ export default function StudRules() {
               пятикарточная рука игрока не содержит ни одного совпадения по
               номиналу, карты принадлежат к разным мастям (нет Флеша) и не идут
               подряд по значению (нет Стрита). Сила такой руки определяется
-              исключительно **номиналом самой высокой карты** в наборе.
+              исключительно <strong>номиналом самой высокой карты</strong> в наборе.
             </p>
 
             {/* Визуализация карт (Старший Туз) */}
@@ -81,7 +81,7 @@ export default function StudRules() {
             <p className="mb-4">
               Если на вскрытии (шоудауне) ни у одного из оставшихся участников
               раздачи нет ни одной пары или более сильной комбинации, победитель
-              определяется методом **поэтапного сравнения всех пяти карт**:
+              определяется методом <strong>поэтапного сравнения всех пяти карт</strong>:
             </p>
 
             <div className="p-5 rounded-xl border border-[var(--ru-color-border)] bg-[var(--ru-color-surface)] space-y-4">

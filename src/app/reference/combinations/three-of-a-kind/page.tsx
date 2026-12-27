@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function StudRules() {
+export default function ThreeOfAKindPage() {
   return (
     <div
       className={`min-h-screen transition-colors duration-200 p-4 md:p-8 flex flex-col items-center justify-center font-sans`}
@@ -48,7 +48,7 @@ export default function StudRules() {
               <strong>трех карт одного номинала</strong> и двух дополнительных
               карт (кикеров). В зависимости от того, каким именно образом карты
               сочетаются с общим столом (бордом), тройка разделяется на два
-              важнейших стратегических типа: **Сет** и **Трипс**.
+              важнейших стратегических типа: <strong>Сет</strong> и <strong>Трипс</strong>.
             </p>
 
             {/* Визуализация карт (Тройка Валетов) */}
@@ -95,7 +95,7 @@ export default function StudRules() {
                   1. Сет (Set)
                 </h3>
                 <p className="text-sm text-[var(--ru-color-text-muted)] mb-3">
-                  Вы держите в руках **карманную пару**, а третья карта такого
+                  Вы держите в руках <strong>карманную пару</strong>, а третья карта такого
                   же номинала выходит на общий стол.
                 </p>
                 <div className="text-xs space-y-1 bg-[var(--ru-color-surface-muted)] p-3 rounded">
@@ -118,7 +118,7 @@ export default function StudRules() {
                   2. Трипс (Trips)
                 </h3>
                 <p className="text-sm text-[var(--ru-color-text-muted)] mb-3">
-                  На общем столе лежит **пара одинаковых карт**, а третья карта
+                  На общем столе лежит <strong>пара одинаковых карт</strong>, а третья карта
                   находится у вас в руке.
                 </p>
                 <div className="text-xs space-y-1 bg-[var(--ru-color-surface-muted)] p-3 rounded">

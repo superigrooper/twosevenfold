@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function StudRules() {
+export default function TwoPairPage() {
   return (
     <div
       className={`min-h-screen transition-colors duration-200 p-4 md:p-8 flex flex-col items-center justify-center font-sans`}
@@ -177,7 +177,7 @@ export default function StudRules() {
                 </h3>
                 <p className="text-sm text-[var(--ru-color-text-muted)]">
                   Если обе пары идентичны у двух или более игроков, в силу
-                  вступает пятая карта — **кикер**. Банк достается владельцу
+                  вступает пятая карта — <strong>кикер</strong>. Банк достается владельцу
                   более сильного кикера.
                   <br />
                   <span className="italic font-semibold text-[var(--ru-color-accent)]">
