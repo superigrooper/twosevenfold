@@ -5,11 +5,7 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link
-          className="brand"
-          href="/"
-          aria-label="TWOSEVENFOLD — на главную"
-        >
+        <Link className="brand" href="/" aria-label="TWOSEVENFOLD — на главную">
           <span className="brand-mark">27</span>
           <span>TWOSEVENFOLD</span>
         </Link>

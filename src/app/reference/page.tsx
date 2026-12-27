@@ -232,11 +232,7 @@ export default function ReferencePage() {
           </div>
           <div className="grid gap-3">
             {combinations.map((hand, index) => (
-              <Link
-                className="module-card"
-                href={hand.path}
-                key={hand.slug}
-              >
+              <Link className="module-card" href={hand.path} key={hand.slug}>
                 <div className="module-card-top">
                   <span className="module-number">#{index + 1}</span>
                   <span className="module-arrow" aria-hidden="true">

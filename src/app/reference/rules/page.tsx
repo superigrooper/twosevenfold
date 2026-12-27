@@ -53,11 +53,7 @@ export default function PokerRulesIndexPage() {
       </section>
       <div className="grid gap-4 md:grid-cols-2">
         {ruleBooks.map((book) => (
-          <Link
-            className="module-card"
-            href={book.href}
-            key={book.number}
-          >
+          <Link className="module-card" href={book.href} key={book.number}>
             <div className="module-card-top">
               <span className="module-number">{book.number}</span>
               <span className="module-arrow" aria-hidden="true">
