@@ -177,8 +177,8 @@ export default function TwoPairPage() {
                 </h3>
                 <p className="text-sm text-[var(--ru-color-text-muted)]">
                   Если обе пары идентичны у двух или более игроков, в силу
-                  вступает пятая карта — <strong>кикер</strong>. Банк достается владельцу
-                  более сильного кикера.
+                  вступает пятая карта — <strong>кикер</strong>. Банк достается
+                  владельцу более сильного кикера.
                   <br />
                   <span className="italic font-semibold text-[var(--ru-color-accent)]">
                     У Игрока 1: <span className="font-mono">K-K-Q-Q-A</span>{" "}

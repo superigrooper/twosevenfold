@@ -48,7 +48,8 @@ export default function ThreeOfAKindPage() {
               <strong>трех карт одного номинала</strong> и двух дополнительных
               карт (кикеров). В зависимости от того, каким именно образом карты
               сочетаются с общим столом (бордом), тройка разделяется на два
-              важнейших стратегических типа: <strong>Сет</strong> и <strong>Трипс</strong>.
+              важнейших стратегических типа: <strong>Сет</strong> и{" "}
+              <strong>Трипс</strong>.
             </p>
 
             {/* Визуализация карт (Тройка Валетов) */}
@@ -95,8 +96,8 @@ export default function ThreeOfAKindPage() {
                   1. Сет (Set)
                 </h3>
                 <p className="text-sm text-[var(--ru-color-text-muted)] mb-3">
-                  Вы держите в руках <strong>карманную пару</strong>, а третья карта такого
-                  же номинала выходит на общий стол.
+                  Вы держите в руках <strong>карманную пару</strong>, а третья
+                  карта такого же номинала выходит на общий стол.
                 </p>
                 <div className="text-xs space-y-1 bg-[var(--ru-color-surface-muted)] p-3 rounded">
                   <div>
@@ -118,8 +119,8 @@ export default function ThreeOfAKindPage() {
                   2. Трипс (Trips)
                 </h3>
                 <p className="text-sm text-[var(--ru-color-text-muted)] mb-3">
-                  На общем столе лежит <strong>пара одинаковых карт</strong>, а третья карта
-                  находится у вас в руке.
+                  На общем столе лежит <strong>пара одинаковых карт</strong>, а
+                  третья карта находится у вас в руке.
                 </p>
                 <div className="text-xs space-y-1 bg-[var(--ru-color-surface-muted)] p-3 rounded">
                   <div>
