@@ -13,6 +13,9 @@ export default function SiteHeader() {
           <Link href="/training/pot-odds">Pot Odds</Link>
           <Link href="/training/spr">SPR</Link>
           <Link href="/training/rem">REM</Link>
+          <Link className="hidden md:inline" href="/reference">
+            Справочник
+          </Link>
         </nav>
         <ThemeToggle />
       </div>

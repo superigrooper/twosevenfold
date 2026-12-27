@@ -101,6 +101,53 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="modules-section" aria-labelledby="knowledge-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">СПРАВОЧНЫЕ МАТЕРИАЛЫ</span>
+            <h2 id="knowledge-heading">База знаний</h2>
+          </div>
+          <span className="section-count">ДЛЯ ИЗУЧЕНИЯ И ПОВТОРЕНИЯ</span>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link className="module-card" href="/reference">
+            <div className="module-card-top">
+              <span className="eyebrow">ТЕРМИНЫ И МАТЕМАТИКА</span>
+              <span className="module-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </div>
+            <div>
+              <h3>Справочник игрока</h3>
+              <p>
+                Понятия, позиции, действия, математика, кэш-игра, турниры и
+                комбинации.
+              </p>
+            </div>
+            <div className="module-card-footer">
+              <span>СЛОВАРЬ И КОМБИНАЦИИ</span>
+              <span>Открыть</span>
+            </div>
+          </Link>
+          <Link className="module-card" href="/reference/rules">
+            <div className="module-card-top">
+              <span className="eyebrow">ПОПУЛЯРНЫЕ ДИСЦИПЛИНЫ</span>
+              <span className="module-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </div>
+            <div>
+              <h3>Правила покера</h3>
+              <p>Техасский Холдем, Омаха, Стад и смешанная игра H.O.R.S.E.</p>
+            </div>
+            <div className="module-card-footer">
+              <span>ЧЕТЫРЕ СПРАВОЧНЫХ РАЗДЕЛА</span>
+              <span>Открыть</span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
       <section className="principle-strip">
         <span className="eyebrow">НЕ УГАДЫВАЙ СЛЕДУЮЩУЮ КАРТУ</span>
         <p>

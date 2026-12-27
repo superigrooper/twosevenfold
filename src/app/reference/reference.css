@@ -1,0 +1,38 @@
+:root {
+  --ru-color-app-bg: var(--bg);
+  --ru-color-surface: var(--surface);
+  --ru-color-surface-muted: var(--bg-soft);
+  --ru-color-text: var(--text);
+  --ru-color-text-muted: var(--muted);
+  --ru-color-text-subtle: var(--subtle);
+  --ru-color-border: var(--border);
+  --ru-color-accent: var(--accent);
+  --ru-color-on-accent: var(--accent-ink);
+  --ru-color-focus: var(--accent);
+  --ru-color-warning: #d3a15b;
+  --ru-color-danger: #d45e67;
+  --ru-color-success: #2f9d74;
+}
+
+.rules-page {
+  color: var(--text);
+}
+
+.rules-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.rules-article {
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .rules-shell {
+    width: 100%;
+  }
+}
